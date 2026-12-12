@@ -3,34 +3,64 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "ROLU — Empowering Communities",
-  description:"Join the ROLU Initiative to empower communities across Ghana through education, healthcare, and economic development support.",
-  keywords: ["Initiative", "Ghana", "volunteer", "support", "community", "ROLU"],
+  metadataBase: new URL("https://rolu-ngo.vercel.app"),
+
+  title: "ROLU – Empowering Communities Across Ghana",
+
+  description:
+    "Support ROLU Initiative in empowering communities across Ghana through education, healthcare, volunteering and sustainable economic development.",
+
+  keywords: [
+    "ROLU Initiative",
+    "NGO in Ghana",
+    "community development Ghana",
+    "education support",
+    "healthcare support",
+    "volunteer Ghana",
+    "charity Ghana",
+    "economic empowerment",
+  ],
+
+  alternates: {
+    canonical: "https://rolu-ngo.vercel.app/",
+  },
+
   openGraph: {
-    title: "ROLU — Empowering Communities",
-    description: "Join us in making a difference",
+    title: "ROLU – Empowering Communities Across Ghana",
+    description:
+      "Join ROLU Initiative in supporting education, healthcare and community development across Ghana.",
     url: "https://rolu-ngo.vercel.app/",
+    siteName: "ROLU Initiative",
     images: [
       {
-        // WhatsApp prefers absolute URLs
-        url: "https://rolu-ngo.vercel.app/thumbnail.png", 
+        url: "/thumbnail.png",
         width: 1200,
         height: 630,
+        alt: "ROLU Initiative – Empowering Communities",
       },
     ],
+    type: "website",
+    locale: "en_GH",
   },
+
   twitter: {
     card: "summary_large_image",
-    title: "ROLU — Empowering Communities",
-    description: "Join us in making a difference",
-    images: ["https://rolu-ngo.vercel.app/thumbnail.png"], // Twitter also prefers absolute URLs
+    title: "ROLU – Empowering Communities Across Ghana",
+    description:
+      "Join ROLU Initiative in making a difference through education, healthcare and community development.",
+    images: ["/thumbnail.png"],
   },
+
+  robots: {
+    index: true,
+    follow: true,
+  },
+
   icons: {
     icon: "/thumbnail.png?v=1",
     apple: "/thumbnail.png?v=1",
   },
 };
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
